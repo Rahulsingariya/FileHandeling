@@ -7,7 +7,7 @@ import base64
 from datetime import datetime
 import zipfile
 
-# ─── Page Config ───────────────────────────────────────────────────────────────
+
 st.set_page_config(
     page_title="File Handler Pro",
     page_icon="🗂️",
@@ -15,7 +15,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ─── Custom CSS ────────────────────────────────────────────────────────────────
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap');
@@ -235,7 +235,7 @@ hr { border-color: var(--border) !important; }
 </style>
 """, unsafe_allow_html=True)
 
-# ─── Helpers ───────────────────────────────────────────────────────────────────
+
 WORKSPACE = "workspace_files"
 os.makedirs(WORKSPACE, exist_ok=True)
 
@@ -274,7 +274,7 @@ def get_download_link(filepath, label="⬇ Download"):
     href = f'<a href="data:{mime};base64,{b64}" download="{fname}" style="color:#00e5ff;font-family:JetBrains Mono,monospace;font-size:0.82rem;text-decoration:none;border:1px solid rgba(0,229,255,0.3);padding:4px 12px;border-radius:4px;">{label}</a>'
     return href
 
-# ─── Sidebar ───────────────────────────────────────────────────────────────────
+
 with st.sidebar:
     st.markdown("## 🗂️ File Handler Pro")
     st.markdown("---")
@@ -296,11 +296,11 @@ with st.sidebar:
     st.markdown("---")
     st.markdown('<span style="color:#6b7280;font-size:0.75rem;font-family:JetBrains Mono,monospace;">Python File Handling Project</span>', unsafe_allow_html=True)
 
-# ─── Header ────────────────────────────────────────────────────────────────────
+
 st.markdown('<div class="hero-title">File Handler Pro</div>', unsafe_allow_html=True)
 st.markdown('<div class="hero-sub">// python file handling · read · write · append · search · convert</div>', unsafe_allow_html=True)
 
-# ─── Workspace Stats ───────────────────────────────────────────────────────────
+
 files = list_workspace()
 total_size = sum(f["size"] for f in files)
 exts = list(set(f["ext"] for f in files))
@@ -317,9 +317,7 @@ with col4:
 
 st.markdown("---")
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# SECTION: Create & Write
-# ═══════════════════════════════════════════════════════════════════════════════
+
 if section == "📄 Create & Write":
     st.markdown('<div class="section-title">📄 Create & Write File</div>', unsafe_allow_html=True)
     col1, col2 = st.columns([1, 2])
